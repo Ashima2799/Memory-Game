@@ -15,6 +15,16 @@
             --success-color: #4caf50;
         }
 
+        /* Dark theme variables applied when [data-theme="dark"] is set on <html> */
+        [data-theme="dark"] {
+            --primary-color: #90caf9;
+            --background-color: #121212;
+            --card-back: #333333;
+            --card-front: #1e1e1e;
+            --text-color: #e0e0e0;
+            --success-color: #66bb6a;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -91,6 +101,23 @@
             background-color: #1565c0;
         }
 
+        /* Theme toggle button specific styles */
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid rgba(0,0,0,0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        [data-theme="dark"] .theme-toggle {
+            border-color: rgba(255,255,255,0.08);
+            color: var(--text-color);
+        }
         button.active {
             background-color: #0d47a1;
         }
@@ -234,6 +261,9 @@
                 <h2>Rating</h2>
                 <p class="stat-value rating" aria-live="polite">★★★</p>
             </div>
+            <div class="stat">
+                <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme">🌙 Dark</button>
+            </div>
         </div>
 
         <!-- Grid size selector -->
@@ -286,6 +316,7 @@
             modal: document.querySelector('.modal'),
             finalStats: document.querySelector('.final-stats'),
             gridButtons: document.querySelectorAll('.grid-btn'),
+            themeToggle: document.getElementById('themeToggle'),
             scoresList: document.querySelector('.scores-list')
         };
 
@@ -427,6 +458,42 @@
                 '<p>No scores yet. Start playing to set some records!</p>';
         }
 
+        // Theme helpers: apply, toggle, load
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            if (elements.themeToggle) {
+                elements.themeToggle.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+                elements.themeToggle.setAttribute('aria-pressed', theme === 'dark');
+            }
+            localStorage.setItem('memoryGameTheme', theme);
+        }
+
+        function toggleTheme() {
+            const current = localStorage.getItem('memoryGameTheme') || (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+        }
+
+        function loadTheme() {
+            const saved = localStorage.getItem('memoryGameTheme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+        }
+
+        if (elements.themeToggle) {
+            elements.themeToggle.addEventListener('click', toggleTheme);
+            elements.themeToggle.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleTheme();
+                }
+            });
+        }
+
         // Handle card flip logic
         function flipCard(card) {
             if (!gameState.canFlip || card.classList.contains('matched') || 
@@ -500,6 +567,7 @@
 
         // Initialize game
         updateScoresList();
+        loadTheme();
         initializeGrid();
     </script>
 </body>
