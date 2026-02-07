@@ -39,6 +39,7 @@
             line-height: 1.6;
             padding: 20px;
             min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         /* Main container with max-width for larger screens */
@@ -64,11 +65,17 @@
             justify-content: space-around;
             flex-wrap: wrap;
             gap: 1rem;
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
             padding: 1rem;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .controls {
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 2px 4px rgba(255,255,255,0.1);
         }
 
         .stat {
@@ -101,6 +108,10 @@
             background-color: #1565c0;
         }
 
+        [data-theme="dark"] button:hover {
+            background-color: #64b5f6;
+        }
+
         /* Theme toggle button specific styles */
         .theme-toggle {
             background: transparent;
@@ -112,11 +123,20 @@
             padding: 0.4rem 0.6rem;
             border-radius: 6px;
             font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
         }
 
         [data-theme="dark"] .theme-toggle {
             border-color: rgba(255,255,255,0.08);
             color: var(--text-color);
+        }
+
+        [data-theme="dark"] .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.05);
         }
         button.active {
             background-color: #0d47a1;
@@ -174,6 +194,7 @@
             justify-content: center;
             font-size: 2rem;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
         }
 
         .card-front {
@@ -200,12 +221,17 @@
         }
 
         .modal-content {
-            background: white;
+            background: rgba(255, 255, 255, 0.98);
             padding: 2rem;
             border-radius: 8px;
             text-align: center;
             max-width: 400px;
             width: 90%;
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: rgba(30, 30, 30, 0.98);
+            color: var(--text-color);
         }
 
         /* Best scores section */
@@ -217,9 +243,14 @@
         .scores-list {
             max-width: 600px;
             margin: 1rem auto;
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
             padding: 1rem;
             border-radius: 8px;
+        }
+
+        [data-theme="dark"] .scores-list {
+            background: rgba(30, 30, 30, 0.95);
+            color: var(--text-color);
         }
 
         /* Responsive design adjustments */
